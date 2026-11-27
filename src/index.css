@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bidi-plaintext {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.chat-scroll,
+.doc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
+}
+
+.chat-scroll:hover,
+.doc-scroll:hover {
+  scrollbar-color: rgba(15, 23, 42, 0.2) transparent;
+}
+
+.dark .chat-scroll:hover,
+.dark .doc-scroll:hover {
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.chat-scroll::-webkit-scrollbar,
+.doc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track,
+.doc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Invisible by default, appears smoothly when hovering the scroll container */
+.chat-scroll::-webkit-scrollbar-thumb,
+.doc-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.chat-scroll:hover::-webkit-scrollbar-thumb,
+.doc-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover,
+.doc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.38);
+}
+
+.dark .chat-scroll:hover::-webkit-scrollbar-thumb,
+.dark .doc-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.dark .chat-scroll::-webkit-scrollbar-thumb:hover,
+.dark .doc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* ==========================================================================
+   Rich Kinetic Study Formatting Animations (compositor-only, synced app-wide)
+   ========================================================================== */
+
+@keyframes rich-block-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rich-heading-sweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rich-ink-sweep {
+  0% {
+    opacity: 0.45;
+    transform: scaleX(0.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rich-sheen-slide {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(230%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes rich-flow-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(2px, 0, 0) scale(1.1);
+  }
+}
+
+@keyframes rich-flow-pulse-rtl {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-2px, 0, 0) scale(1.1);
+  }
+}
+
+@keyframes rich-trap-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.08);
+  }
+}
+
+.rich-block-enter {
+  animation: rich-block-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(min(var(--stagger-idx, 0), 8) * 32ms);
+}
+
+.rich-heading-bar {
+  transform-origin: left center;
+  animation: rich-heading-sweep 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[dir="rtl"] .rich-heading-bar {
+  transform-origin: right center;
+}
+
+.rich-ink-mark {
+  position: relative;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: filter 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: rich-ink-sweep 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rich-ink-mark:hover {
+  filter: brightness(1.03);
+}
+
+.rich-concept-chip {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.rich-concept-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+.dark .rich-concept-chip::after {
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+}
+
+.rich-concept-chip:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.rich-concept-chip:hover::after {
+  animation: rich-sheen-slide 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rich-pitfall-chip {
+  animation: rich-trap-breathe 2.8s ease-in-out infinite;
+}
+
+.rich-flow-arrow {
+  animation: rich-flow-pulse 1.9s ease-in-out infinite;
+}
+
+[dir="rtl"] .rich-flow-arrow {
+  animation: rich-flow-pulse-rtl 1.9s ease-in-out infinite;
+}
+
+.rich-cloze-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.rich-cloze-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: rich-sheen-slide 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dark .rich-cloze-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.18), transparent);
+}
+
+.rich-callout-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.rich-callout-card:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rich-block-enter,
+  .rich-heading-bar,
+  .rich-ink-mark,
+  .rich-pitfall-chip,
+  .rich-flow-arrow,
+  .rich-cloze-shimmer::after,
+  .rich-concept-chip:hover::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
